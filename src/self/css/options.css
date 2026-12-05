@@ -21,7 +21,9 @@ html {
 }
 
 #regex-help {
-    display: none;
+    /* Keep the embedded options dialog the same size on hover. */
+    visibility: hidden;
+    pointer-events: none;
     position: absolute;
     z-index: 1;
     top: 100%;
@@ -39,5 +41,5 @@ html {
 
 .regex-help:hover #regex-help,
 .regex-help:focus #regex-help {
-    display: block;
+    visibility: visible;
 }
