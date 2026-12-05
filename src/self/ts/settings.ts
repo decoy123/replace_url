@@ -13,19 +13,22 @@ export default class Settings {
     const after = this.addInput(row, "after", "text");
     after.value = setting.after;
     const useRegex = this.addInput(row, "useRegex", "checkbox");
-    // Rules saved before Use regex have no useRegex value. Keep the checkbox on
+    // Rules saved before the Regex option have no useRegex value. Keep the checkbox on
     // for those rules after an upgrade because they originally used regex.
     useRegex.checked = setting.useRegex !== false;
     useRegex.setAttribute("aria-label", "Use regular expression");
     const clearError = () => before.setCustomValidity("");
     before.addEventListener("input", clearError);
     useRegex.addEventListener("change", clearError);
+    const auto = this.addInput(row, "auto", "checkbox");
+    auto.checked = setting.auto === true;
+    auto.setAttribute("aria-label", "Replace automatically");
     this.addInput(row, "enabled", "checkbox").checked = setting.enabled;
 
     const button = document.createElement("button");
     button.type = "button";
     button.className = "delete";
-    button.textContent = "Delete";
+    button.textContent = "Remove";
     button.addEventListener("click", () => row.remove());
     row.insertCell().append(button);
   }
@@ -39,7 +42,7 @@ export default class Settings {
         try {
           new RegExp(before.value);
         } catch {
-          before.setCustomValidity("Enter a valid regular expression or turn off Use regex.");
+          before.setCustomValidity("Enter a valid regular expression or turn off Regex.");
           before.reportValidity();
           return false;
         }
@@ -50,6 +53,7 @@ export default class Settings {
       before: row.querySelector<HTMLInputElement>('[name="before"]')!.value,
       after: row.querySelector<HTMLInputElement>('[name="after"]')!.value,
       useRegex: row.querySelector<HTMLInputElement>('[name="useRegex"]')!.checked,
+      auto: row.querySelector<HTMLInputElement>('[name="auto"]')!.checked,
       enabled: row.querySelector<HTMLInputElement>('[name="enabled"]')!.checked,
     }));
     await chrome.storage.sync.set({ settings });

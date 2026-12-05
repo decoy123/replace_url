@@ -5,24 +5,39 @@
   </head>
 
   <body>
-    <h1>Replace Settings</h1>
+    <h1>Replacement Rules</h1>
     <div>
       <table id="settings-table">
         <thead>
           <tr>
             <th>Before</th>
             <th>After</th>
-            <th class="regex-heading">
-              Use regex
+            <th class="option-heading">
+              Regex
               <span
-                class="regex-help"
+                class="option-help"
                 tabindex="0"
                 aria-label="About regular expressions"
                 aria-describedby="regex-help"
                 >ⓘ
-                <span id="regex-help" role="tooltip"
+                <span class="option-tooltip" id="regex-help" role="tooltip"
                   >Turn on to use a regular expression (regex) in Before. If you're not familiar
                   with regex, leave this off to match text exactly as typed.</span
+                >
+              </span>
+            </th>
+            <th class="option-heading">
+              Auto
+              <span
+                class="option-help"
+                tabindex="0"
+                aria-label="About automatic replacement"
+                aria-describedby="auto-help"
+                >ⓘ
+                <span class="option-tooltip" id="auto-help" role="tooltip"
+                  >Redirects automatically when the URL matches this rule. Enabled must also be on.
+                  Incorrect rules or site redirects can cause a redirect loop. If that happens, turn
+                  off Auto.</span
                 >
               </span>
             </th>

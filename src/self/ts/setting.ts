@@ -3,4 +3,5 @@ export interface Setting {
   after: string;
   enabled: boolean;
   useRegex?: boolean;
+  auto?: boolean;
 }

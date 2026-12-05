@@ -4,9 +4,23 @@ html {
 
 #settings-table {
   width: 100%;
+  border-spacing: 0 2px;
 }
 
-.regex-heading {
+#settings-table :is(th, td):nth-child(-n + 2) {
+  padding-inline: 6px;
+}
+
+#settings-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+#settings-table input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.option-heading {
   white-space: nowrap;
 }
 
@@ -14,13 +28,13 @@ html {
   text-align: center;
 }
 
-.regex-help {
+.option-help {
   position: relative;
   display: inline-block;
   cursor: help;
 }
 
-#regex-help {
+.option-tooltip {
   /* Keep the embedded options dialog the same size on hover. */
   visibility: hidden;
   pointer-events: none;
@@ -39,7 +53,7 @@ html {
   white-space: normal;
 }
 
-.regex-help:hover #regex-help,
-.regex-help:focus #regex-help {
+.option-help:hover .option-tooltip,
+.option-help:focus .option-tooltip {
   visibility: visible;
 }

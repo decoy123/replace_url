@@ -4,7 +4,7 @@
   "version": "1.0.2",
   "description": "Replace URL in the address bar.",
   "icons": {},
-  "permissions": ["tabs", "storage"],
+  "permissions": ["tabs", "storage", "webNavigation"],
   "action": {
     "default_icon": {},
     "default_title": "Replace URL"
