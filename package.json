@@ -7,7 +7,8 @@
   "main": "./src/gen/index.bundle.js",
   "scripts": {
     "build": "tsc --noEmit && vp build --mode extension-worker && vp build --mode extension-options",
-    "check": "vp check"
+    "check": "vp check",
+    "test:unit": "vp test run tests/unit"
   },
   "devDependencies": {
     "@types/chrome": "^0.3.9",

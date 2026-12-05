@@ -33,6 +33,7 @@ The build uses the project's installed Vite+ package; no global CLI is required.
 Load the repository root as an unpacked extension in Chrome after building.
 
 Run `npm run check` to check formatting and lint with Vite+ defaults.
+Run `npm run test:unit` to run the Vite+ unit tests once.
 
 ## License
 
