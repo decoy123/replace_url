@@ -1,11 +1,12 @@
-import * as $ from "jquery";
+import $ from "jquery";
+import type { Setting } from "./setting";
 
 export default class Settings {
 	/* 設定 */
-	settings: object[];
+	settings: Setting[];
 
 	/* コンストラクタ */
-	constructor(settings: object[]) {
+	constructor(settings: Setting[]) {
 		this.settings = settings;
 	}
 
@@ -35,7 +36,7 @@ export default class Settings {
 
 	/* storageから設定を復元 */
 	restorSettings(): void {
-		const settings: object[] = this.settings;
+		const settings: Setting[] = this.settings;
 		for (let i: number = 0; i < settings.length; i++) {
 			/* 行を作成 */
 			this.createSettings();
@@ -45,7 +46,7 @@ export default class Settings {
 	}
 
 	/* 設定値を設定 */
-	setSettings(settings: object): void {
+	setSettings(settings: Setting): void {
 		const $settingsBody: JQuery = $("#settings-body");
 		const $settingsRow: JQuery = $settingsBody.find("tr").last();
 		/* Beforeフォームを作成 */
@@ -63,12 +64,12 @@ export default class Settings {
 
 	/* 設定を保存 */
 	saveSettings(): void {
-		let setSettings: object[] = [];
+		let setSettings: Setting[] = [];
 		/* optionページから設定取得 */
 		$("#settings-body").children("tr").each(function (i: number, ele: Element): void {
-			const item: object = {
-				"before": $(ele).find('input[name="before"]').val(),
-				"after": $(ele).find('input[name="after"]').val(),
+			const item: Setting = {
+				"before": $(ele).find('input[name="before"]').val() as string,
+				"after": $(ele).find('input[name="after"]').val() as string,
 				"enabled": $(ele).find('input[name="enabled"]').prop("checked")
 			};
 			setSettings.push(item);

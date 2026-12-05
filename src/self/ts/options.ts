@@ -1,10 +1,11 @@
-import * as $ from "jquery";
+import $ from "jquery";
 import Settings from "./settings";
+import type { Setting } from "./setting";
 
 /* storageから設定取得 */
-chrome.storage.sync.get((getItems: object): void => {
-    const getSettings: object[] = getItems["settings"];
-    const settings = new Settings(getSettings);
+chrome.storage.sync.get("settings", (getItems): void => {
+    const getSettings = getItems.settings as Setting[] | undefined;
+    const settings = new Settings(getSettings ?? []);
 
     if (settings.settings === undefined) {
         /* storageに保存している設定がないため処理なし */

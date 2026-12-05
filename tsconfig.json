@@ -6,7 +6,7 @@
 		"outDir": "./src/gen/",
 		"rootDir": "./src/self/ts/",
 		"sourceMap": true,
-		"suppressImplicitAnyIndexErrors": true,
+		"types": ["chrome"],
 		"target": "ES6"
 		// "watch": true
 	}
