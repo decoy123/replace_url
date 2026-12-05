@@ -13,3 +13,7 @@ Replace URL replace the specified words with new words in the address bar.
 Please try it below.
 
 https://chrome.google.com/webstore/detail/replace-url/oeiokhhfnleodojlgieagmmcfglamnaa
+
+## License
+
+The original Replace URL source code in this revision is licensed under the [MIT License](LICENSE). Images and other non-code assets are not covered by this grant. Third-party components included in earlier releases remain under their respective licenses.

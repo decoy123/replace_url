@@ -7,7 +7,7 @@
     "build": "webpack"
   },
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "@types/chrome": "^0.3.9",
     "ts-loader": "^9.6.2",
