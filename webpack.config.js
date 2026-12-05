@@ -8,6 +8,7 @@ module.exports = {
 		options_style: "./src/self/ts/options_style.ts"
 	},
 	output: {
+		clean: true,
 		path: __dirname + "/src/gen/",
 		filename: "[name].bundle.js"
 	},
