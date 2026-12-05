@@ -30,7 +30,7 @@ export default class Settings {
         row.insertCell().append(button);
     }
 
-    save(): void {
+    async save(): Promise<boolean> {
         for (const row of this.body.rows) {
             const before = row.querySelector<HTMLInputElement>('[name="before"]')!;
             const useRegex = row.querySelector<HTMLInputElement>('[name="useRegex"]')!.checked;
@@ -41,7 +41,7 @@ export default class Settings {
                 } catch {
                     before.setCustomValidity("Enter a valid regular expression or turn off Use regex.");
                     before.reportValidity();
-                    return;
+                    return false;
                 }
             }
         }
@@ -52,7 +52,8 @@ export default class Settings {
             useRegex: row.querySelector<HTMLInputElement>('[name="useRegex"]')!.checked,
             enabled: row.querySelector<HTMLInputElement>('[name="enabled"]')!.checked,
         }));
-        chrome.storage.sync.set({ settings });
+        await chrome.storage.sync.set({ settings });
+        return true;
     }
 
     private addInput(row: HTMLTableRowElement, name: string, type: string): HTMLInputElement {
