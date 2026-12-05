@@ -1,11 +1,8 @@
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-
 module.exports = {
 	mode: "production",
 	entry: {
 		index: "./src/self/ts/index.ts",
-		options: "./src/self/ts/options.ts",
-		options_style: "./src/self/ts/options_style.ts"
+		options: "./src/self/ts/options.ts"
 	},
 	output: {
 		clean: true,
@@ -22,17 +19,10 @@ module.exports = {
 				use: [{ loader: "ts-loader" }]
 			},
 			{
-				test: /\.css$/,
-				use: [MiniCssExtractPlugin.loader, "css-loader"]
-			},
-			{
 				test: /\.png$/,
 				type: "asset/resource",
 				generator: { filename: "[name][ext]" }
 			}
 		]
 	},
-	plugins: [
-		new MiniCssExtractPlugin()
-	],
 };

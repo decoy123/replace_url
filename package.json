@@ -10,9 +10,6 @@
   "license": "ISC",
   "devDependencies": {
     "@types/chrome": "^0.3.9",
-    "css-loader": "^7.1.5",
-    "mini-css-extract-plugin": "^2.10.2",
-    "style-loader": "^4.0.0",
     "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
     "webpack": "^5.113.0",
