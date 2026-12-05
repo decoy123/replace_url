@@ -9,6 +9,10 @@ Replace URL replace the specified words with new words in the address bar.
 2. Click this extension's icon. And automatically move to the new URL.
 
 
+New rules match plain text by default. Select **Use regex** to match a regular
+expression and use capture groups in the replacement. Existing rules without
+a saved mode keep using regular expressions.
+
 ## Install
 Please try it below.
 

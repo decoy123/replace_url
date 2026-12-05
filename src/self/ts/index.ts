@@ -13,7 +13,19 @@ chrome.action.onClicked.addListener((): void => {
             for (let i: number = 0; i < getSettings.length; i++) {
                 const setting: Setting = getSettings[i];
                 if (setting["enabled"] === true) {
-                    newUrl = newUrl.replace(new RegExp(setting["before"]), setting["after"]);
+                    // Treat a missing useRegex as on so rules saved by older versions
+                    // still match as regular expressions after an upgrade.
+                    if (setting.useRegex === false) {
+                        // A function also keeps replacement strings like "$1" literal.
+                        newUrl = newUrl.replace(setting.before, () => setting.after);
+                    } else {
+                        try {
+                            newUrl = newUrl.replace(new RegExp(setting.before), setting.after);
+                        } catch (error) {
+                            if (!(error instanceof SyntaxError)) throw error;
+                            // Skip invalid rules saved by older versions.
+                        }
+                    }
                 }
             }
             /* 置換後のURLにアクセス */
