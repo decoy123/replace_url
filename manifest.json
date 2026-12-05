@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Replace URL",
-  "version": "1.0.2",
-  "description": "Replace URL in the address bar.",
-  "icons": {},
+  "version": "1.1.0",
+  "description": "Rewrite URLs and open the new address with one click or automatically.",
+  "icons": { "128": "icons/shop_icon.png" },
   "permissions": ["tabs", "storage", "webNavigation"],
   "action": {
-    "default_icon": {},
+    "default_icon": "icons/shop_icon.png",
     "default_title": "Replace URL"
   },
   "options_ui": {
