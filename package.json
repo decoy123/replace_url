@@ -2,12 +2,13 @@
   "name": "replace_url",
   "version": "1.0.2",
   "description": "Chrome Extension, replace URL.",
+  "license": "MIT",
+  "author": "",
   "main": "./src/gen/index.bundle.js",
   "scripts": {
-    "build": "tsc --noEmit && vp build --mode extension-worker && vp build --mode extension-options"
+    "build": "tsc --noEmit && vp build --mode extension-worker && vp build --mode extension-options",
+    "check": "vp check"
   },
-  "author": "",
-  "license": "MIT",
   "devDependencies": {
     "@types/chrome": "^0.3.9",
     "typescript": "^6.0.3",

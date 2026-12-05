@@ -1,14 +1,14 @@
 {
-	"compilerOptions": {
-		"declaration": true,
-		"declarationDir": "./d_ts/",
-		"noImplicitAny": true,
-		"outDir": "./src/gen/",
-		"rootDir": "./src/self/ts/",
-		"sourceMap": true,
-		"types": ["chrome"],
-		"target": "ES6"
-		// "watch": true
-	},
-	"include": ["src/self/ts/**/*.ts"]
+  "compilerOptions": {
+    "declaration": true,
+    "declarationDir": "./d_ts/",
+    "noImplicitAny": true,
+    "outDir": "./src/gen/",
+    "rootDir": "./src/self/ts/",
+    "sourceMap": true,
+    "types": ["chrome"],
+    "target": "ES6"
+    // "watch": true
+  },
+  "include": ["src/self/ts/**/*.ts"]
 }

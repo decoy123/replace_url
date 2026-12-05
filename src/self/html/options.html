@@ -1,38 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+  </head>
 
-<head>
-	<meta charset="utf-8">
-</head>
-
-<body>
-	<h1>Replace Settings</h1>
-	<div>
-		<table id="settings-table">
-			<thead>
-				<tr>
-					<th>Before</th>
-					<th>After</th>
-					<th class="regex-heading">Use regex
-						<span class="regex-help" tabindex="0" aria-label="About regular expressions" aria-describedby="regex-help">ⓘ
-							<span id="regex-help" role="tooltip">Turn on to use a regular expression (regex) in Before. If you're not familiar with regex, leave this off to match text exactly as typed.</span>
-						</span>
-					</th>
-					<th>Enabled</th>
-					<th></th>
-				</tr>
-			</thead>
-			<tbody id="settings-body">
-			</tbody>
-		</table>
-		<div>
-			<button type="button" name="save" id="save">Save</button>
-			<button type="button" name="add" id="add">Add</button>
-			<span id="save-status" role="status"></span>
-		</div>
-	</div>
-	<link rel="stylesheet" href="../css/options.css">
-	<script src="../../gen/options.bundle.js"></script>
-</body>
-
+  <body>
+    <h1>Replace Settings</h1>
+    <div>
+      <table id="settings-table">
+        <thead>
+          <tr>
+            <th>Before</th>
+            <th>After</th>
+            <th class="regex-heading">
+              Use regex
+              <span
+                class="regex-help"
+                tabindex="0"
+                aria-label="About regular expressions"
+                aria-describedby="regex-help"
+                >ⓘ
+                <span id="regex-help" role="tooltip"
+                  >Turn on to use a regular expression (regex) in Before. If you're not familiar
+                  with regex, leave this off to match text exactly as typed.</span
+                >
+              </span>
+            </th>
+            <th>Enabled</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="settings-body"></tbody>
+      </table>
+      <div>
+        <button type="button" name="save" id="save">Save</button>
+        <button type="button" name="add" id="add">Add</button>
+        <span id="save-status" role="status"></span>
+      </div>
+    </div>
+    <link rel="stylesheet" href="../css/options.css" />
+    <script src="../../gen/options.bundle.js"></script>
+  </body>
 </html>
