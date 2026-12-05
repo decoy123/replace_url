@@ -18,6 +18,18 @@ Please try it below.
 
 https://chrome.google.com/webstore/detail/replace-url/oeiokhhfnleodojlgieagmmcfglamnaa
 
+## Build from source
+
+Use Node.js 22.18+ (22.x), 24.11+ (24.x), or 26 or newer, with npm.
+
+```sh
+npm ci
+npm run build
+```
+
+The build uses the project's installed Vite+ package; no global CLI is required.
+Load the repository root as an unpacked extension in Chrome after building.
+
 ## License
 
 The original Replace URL source code in this revision is licensed under the [MIT License](LICENSE). Images and other non-code assets are not covered by this grant. Third-party components included in earlier releases remain under their respective licenses.

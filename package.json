@@ -4,15 +4,13 @@
   "description": "Chrome Extension, replace URL.",
   "main": "./src/gen/index.bundle.js",
   "scripts": {
-    "build": "webpack"
+    "build": "tsc --noEmit && vp build --mode extension-worker && vp build --mode extension-options"
   },
   "author": "",
   "license": "MIT",
   "devDependencies": {
     "@types/chrome": "^0.3.9",
-    "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
-    "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1"
+    "vite-plus": "1.9.0"
   }
 }

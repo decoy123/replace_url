@@ -9,5 +9,6 @@
 		"types": ["chrome"],
 		"target": "ES6"
 		// "watch": true
-	}
+	},
+	"include": ["src/self/ts/**/*.ts"]
 }
