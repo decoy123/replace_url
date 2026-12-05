@@ -1,8 +1,10 @@
 import type { Setting } from "./setting";
 
 export default class Settings {
+  /** Uses the options table body as the editable list of rules. */
   constructor(private readonly body: HTMLTableSectionElement) {}
 
+  /** Renders a saved rule or adds a blank, disabled plain-text rule. */
   addRow(setting: Setting = { before: "", after: "", enabled: false, useRegex: false }): void {
     const row = this.body.insertRow();
 
@@ -17,6 +19,7 @@ export default class Settings {
     // for those rules after an upgrade because they originally used regex.
     useRegex.checked = setting.useRegex !== false;
     useRegex.setAttribute("aria-label", "Use regular expression");
+    /** Clears the previous regex error when the pattern or mode changes. */
     const clearError = () => before.setCustomValidity("");
     before.addEventListener("input", clearError);
     useRegex.addEventListener("change", clearError);
@@ -29,10 +32,12 @@ export default class Settings {
     button.type = "button";
     button.className = "delete";
     button.textContent = "Remove";
+    // Remove the row from the form; the change is persisted only on Save.
     button.addEventListener("click", () => row.remove());
     row.insertCell().append(button);
   }
 
+  /** Validates regex rules before saving. Returns false when an input is invalid. */
   async save(): Promise<boolean> {
     for (const row of this.body.rows) {
       const before = row.querySelector<HTMLInputElement>('[name="before"]')!;
@@ -60,6 +65,7 @@ export default class Settings {
     return true;
   }
 
+  /** Appends a named field in its own table cell and returns it for initialization. */
   private addInput(row: HTMLTableRowElement, name: string, type: string): HTMLInputElement {
     const input = document.createElement("input");
     input.name = name;

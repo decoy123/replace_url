@@ -26,6 +26,7 @@ interface NavigationIO {
 
 const pendingLifetimeMs = 30_000;
 
+/** Parses an absolute URL and accepts only HTTP(S) destinations for Auto. */
 function httpUrl(value: string): URL | undefined {
   try {
     const url = new URL(value);
@@ -35,11 +36,13 @@ function httpUrl(value: string): URL | undefined {
   }
 }
 
+/** Coordinates manual and automatic replacements using injectable browser operations. */
 export function createAutoReplace(io: NavigationIO) {
   const queues = new Map<number, Promise<void>>();
   // Keep only the latest observed URL per tab, for unchanged same-document events.
   const observed = new Map<number, { documentId?: string; url: string }>();
 
+  /** Runs work in arrival order for one tab without blocking other tabs. */
   function enqueue(tabId: number, run: () => Promise<void>): Promise<void> {
     const task = (queues.get(tabId) ?? Promise.resolve()).then(run);
     const tail = task.then(
@@ -53,6 +56,7 @@ export function createAutoReplace(io: NavigationIO) {
     return task;
   }
 
+  /** Marks the destination before navigating so its own event is not processed again. */
   async function navigate(tabId: number, url: string): Promise<void> {
     const normalized = httpUrl(url)?.href;
     if (normalized) {
@@ -67,6 +71,7 @@ export function createAutoReplace(io: NavigationIO) {
     }
   }
 
+  /** Applies eligible Auto rules to an active main-frame navigation event. */
   function onNavigation(kind: NavigationKind, event: Navigation): Promise<void> {
     const { tabId, frameId, documentId, documentLifecycle } = event;
     if (tabId < 0 || frameId !== 0 || (documentLifecycle && documentLifecycle !== "active")) {
@@ -114,12 +119,14 @@ export function createAutoReplace(io: NavigationIO) {
 
   return {
     onNavigation,
+    /** Applies all enabled rules to the clicked tab, regardless of the Auto checkbox. */
     onManualClick(tabId: number, url: string): Promise<void> {
       return enqueue(tabId, async () => {
         const rules = await io.readSettings();
         if (rules.length) await navigate(tabId, replaceUrl(url, rules));
       });
     },
+    /** Clears navigation state after previously queued work for the closed tab. */
     onTabRemoved(tabId: number): Promise<void> {
       return enqueue(tabId, async () => {
         observed.delete(tabId);

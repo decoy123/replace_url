@@ -1,5 +1,6 @@
 import type { Setting } from "./setting";
 
+/** Applies enabled rules in order, replacing the first match per rule. */
 export function replaceUrl(url: string, settings: readonly Setting[]): string {
   let newUrl = url;
 

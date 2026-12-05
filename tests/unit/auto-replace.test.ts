@@ -5,6 +5,7 @@ import type { Setting } from "../../src/self/ts/setting";
 
 const origin = "https://example.com";
 
+/** Builds an active top-level navigation event with optional overrides. */
 function event(path: string, changes: Partial<Navigation> = {}): Navigation {
   return {
     tabId: 7,
@@ -18,10 +19,12 @@ function event(path: string, changes: Partial<Navigation> = {}): Navigation {
   };
 }
 
+/** Builds an enabled plain-text rule with automatic replacement turned on. */
 function auto(before: string, after: string): Setting {
   return { before, after, auto: true, enabled: true, useRegex: false };
 }
 
+/** Creates an isolated controller with a fake clock, storage, and navigation spy. */
 function setup(rules: Setting[] = [auto("/en/", "/ja/")]) {
   const pending = new Map<number, PendingNavigation>();
   let clock = 100;
