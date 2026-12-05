@@ -1,3 +1,59 @@
+html {
+  min-width: 600px;
+}
+
+#settings-table {
+  width: 100%;
+  border-spacing: 0 2px;
+}
+
+#settings-table :is(th, td):nth-child(-n + 2) {
+  padding-inline: 6px;
+}
+
+#settings-table :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+#settings-table input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.option-heading {
+  white-space: nowrap;
+}
+
 .column {
-	text-align: center;
+  text-align: center;
+}
+
+.option-help {
+  position: relative;
+  display: inline-block;
+  cursor: help;
+}
+
+.option-tooltip {
+  /* Keep the embedded options dialog the same size on hover. */
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  width: 16rem;
+  padding: 0.5rem;
+  border: 1px solid GrayText;
+  border-radius: 0.25rem;
+  background: Canvas;
+  color: CanvasText;
+  font-weight: normal;
+  text-align: left;
+  white-space: normal;
+}
+
+.option-help:hover .option-tooltip,
+.option-help:focus .option-tooltip {
+  visibility: visible;
 }

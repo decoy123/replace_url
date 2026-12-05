@@ -1,33 +1,51 @@
-import * as $ from "jquery";
 import Settings from "./settings";
+import type { Setting } from "./setting";
 
-/* storageから設定取得 */
-chrome.storage.sync.get((getItems: object): void => {
-    const getSettings: object[] = getItems["settings"];
-    const settings = new Settings(getSettings);
+const settingsBody = document.querySelector<HTMLTableSectionElement>("#settings-body");
+const addButton = document.querySelector<HTMLButtonElement>("#add");
+const saveButton = document.querySelector<HTMLButtonElement>("#save");
 
-    if (settings.settings === undefined) {
-        /* storageに保存している設定がないため処理なし */
-    } else {
-        /* 設定を復元 */
-        settings.restorSettings();
+const saveStatus = document.querySelector<HTMLElement>("#save-status");
+
+if (settingsBody && addButton && saveButton && saveStatus) {
+  // Restore saved rows before wiring the editing and save controls.
+  chrome.storage.sync.get("settings", (items): void => {
+    const settings = new Settings(settingsBody);
+    for (const item of (items.settings ?? []) as Setting[]) {
+      settings.addRow(item);
     }
 
-    /* Deleteボタンクリック時 */
-    $(document).on("click", ".delete", function (): void {
-        /* 行を削除 */
-        settings.deleteSettings(this);
+    let revision = 0;
+    /** Marks the form as edited and clears feedback about an earlier save. */
+    const clearStatus = () => {
+      revision++;
+      saveStatus.textContent = "";
+    };
+    // Clear stale feedback when a field changes or the user removes a row.
+    settingsBody.addEventListener("input", clearStatus);
+    settingsBody.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLButtonElement) clearStatus();
     });
-
-    /* Addボタンクリック時 */
-    $("#add").on("click", function (): void {
-        /* 行を作成 */
-        settings.createSettings();
+    // Append a blank rule without changing the stored settings yet.
+    addButton.addEventListener("click", () => {
+      clearStatus();
+      settings.addRow();
     });
-
-    /* Saveボタンクリック時 */
-    $("#save").on("click", function (): void {
-        /* 設定を保存 */
-        settings.saveSettings();
+    // Keep saves single-flight, and report if the form changed during the write.
+    saveButton.addEventListener("click", async () => {
+      saveButton.disabled = true;
+      saveStatus.textContent = "";
+      const savedRevision = revision;
+      try {
+        if (await settings.save()) {
+          saveStatus.textContent =
+            savedRevision === revision ? "Saved." : "Saved. New changes are not saved yet.";
+        }
+      } catch {
+        saveStatus.textContent = "Couldn't save settings. Try again.";
+      } finally {
+        saveButton.disabled = false;
+      }
     });
-});
+  });
+}

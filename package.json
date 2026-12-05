@@ -1,25 +1,18 @@
 {
   "name": "replace_url",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Chrome Extension, replace URL.",
+  "license": "MIT",
+  "author": "",
   "main": "./src/gen/index.bundle.js",
   "scripts": {
-    "build": "webpack"
+    "build": "tsc --noEmit && vp build --mode extension-worker && vp build --mode extension-options",
+    "check": "vp check",
+    "test:unit": "vp test run tests/unit"
   },
-  "author": "",
-  "license": "ISC",
-  "dependencies": {},
   "devDependencies": {
-    "@types/chrome": "0.0.197",
-    "@types/jquery": "^3.5.14",
-    "css-loader": "^6.7.1",
-    "file-loader": "^6.2.0",
-    "jquery": "^3.6.1",
-    "mini-css-extract-plugin": "^2.6.1",
-    "style-loader": "^3.3.1",
-    "ts-loader": "^9.4.1",
-    "typescript": "^4.8.3",
-    "webpack": "^5.74.0",
-    "webpack-cli": "^4.10.0"
+    "@types/chrome": "^0.3.9",
+    "typescript": "^6.0.3",
+    "vite-plus": "1.9.0"
   }
 }

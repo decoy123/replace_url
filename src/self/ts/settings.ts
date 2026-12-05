@@ -1,80 +1,78 @@
-import * as $ from "jquery";
+import type { Setting } from "./setting";
 
 export default class Settings {
-	/* 設定 */
-	settings: object[];
+  /** Uses the options table body as the editable list of rules. */
+  constructor(private readonly body: HTMLTableSectionElement) {}
 
-	/* コンストラクタ */
-	constructor(settings: object[]) {
-		this.settings = settings;
-	}
+  /** Renders a saved rule or adds a blank, disabled plain-text rule. */
+  addRow(setting: Setting = { before: "", after: "", enabled: false, useRegex: false }): void {
+    const row = this.body.insertRow();
 
-	/* 行を作成 */
-	createSettings(): void {
-		/* 行を追加 */
-		const $settingsBody: JQuery = $("#settings-body");
-		$settingsBody.append("<tr></tr>");
-		const $settingsRow: JQuery = $settingsBody.find("tr").last();
-		/* Beforeフォームを作成 */
-		$settingsRow.append('<td class="column"></td>');
-		const $beforeColumn: JQuery = $settingsRow.find("td").last();
-		$beforeColumn.append('<input type="text" name="before" class="before">');
-		/* Afterフォームを作成 */
-		$settingsRow.append('<td class="column"></td>');
-		const $afterColumn: JQuery = $settingsRow.find("td").last();
-		$afterColumn.append('<input type="text" name="after" class="after">');
-		/* Enabledチェックボックス作成 */
-		$settingsRow.append('<td class="column"></td>');
-		const $enabledColumn: JQuery = $settingsRow.find("td").last();
-		$enabledColumn.append('<input type="checkbox" name="enabled" class="enabled">');
-		/* Deleteボタン作成 */
-		$settingsRow.append('<td class="column"></td>');
-		const $deleteColumn: JQuery = $settingsRow.find("td").last();
-		$deleteColumn.append('<button type="button" name="delete" class="delete">Delete</button>');
-	}
+    const before = this.addInput(row, "before", "text");
+    before.className = "before";
+    before.value = setting.before;
 
-	/* storageから設定を復元 */
-	restorSettings(): void {
-		const settings: object[] = this.settings;
-		for (let i: number = 0; i < settings.length; i++) {
-			/* 行を作成 */
-			this.createSettings();
-			/* 行に設定値を設定 */
-			this.setSettings(settings[i]);
-		}
-	}
+    const after = this.addInput(row, "after", "text");
+    after.value = setting.after;
+    const useRegex = this.addInput(row, "useRegex", "checkbox");
+    // Rules saved before the Regex option have no useRegex value. Keep the checkbox on
+    // for those rules after an upgrade because they originally used regex.
+    useRegex.checked = setting.useRegex !== false;
+    useRegex.setAttribute("aria-label", "Use regular expression");
+    /** Clears the previous regex error when the pattern or mode changes. */
+    const clearError = () => before.setCustomValidity("");
+    before.addEventListener("input", clearError);
+    useRegex.addEventListener("change", clearError);
+    const auto = this.addInput(row, "auto", "checkbox");
+    auto.checked = setting.auto === true;
+    auto.setAttribute("aria-label", "Replace automatically");
+    this.addInput(row, "enabled", "checkbox").checked = setting.enabled;
 
-	/* 設定値を設定 */
-	setSettings(settings: object): void {
-		const $settingsBody: JQuery = $("#settings-body");
-		const $settingsRow: JQuery = $settingsBody.find("tr").last();
-		/* Beforeフォームを作成 */
-		$settingsRow.find('input[name="before"]').val(settings["before"]);
-		/* Afterフォームを作成 */
-		$settingsRow.find('input[name="after"]').val(settings["after"]);
-		/* Enabledチェックボックス作成 */
-		$settingsRow.find('input[name="enabled"]').prop("checked", settings["enabled"]);
-	}
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "delete";
+    button.textContent = "Remove";
+    // Remove the row from the form; the change is persisted only on Save.
+    button.addEventListener("click", () => row.remove());
+    row.insertCell().append(button);
+  }
 
-	/* 行を削除 */
-	deleteSettings(ele: Element): void {
-		$(ele).closest("tr").remove();
-	}
+  /** Validates regex rules before saving. Returns false when an input is invalid. */
+  async save(): Promise<boolean> {
+    for (const row of this.body.rows) {
+      const before = row.querySelector<HTMLInputElement>('[name="before"]')!;
+      const useRegex = row.querySelector<HTMLInputElement>('[name="useRegex"]')!.checked;
+      before.setCustomValidity("");
+      if (useRegex) {
+        try {
+          new RegExp(before.value);
+        } catch {
+          before.setCustomValidity("Enter a valid regular expression or turn off Regex.");
+          before.reportValidity();
+          return false;
+        }
+      }
+    }
 
-	/* 設定を保存 */
-	saveSettings(): void {
-		let setSettings: object[] = [];
-		/* optionページから設定取得 */
-		$("#settings-body").children("tr").each(function (i: number, ele: Element): void {
-			const item: object = {
-				"before": $(ele).find('input[name="before"]').val(),
-				"after": $(ele).find('input[name="after"]').val(),
-				"enabled": $(ele).find('input[name="enabled"]').prop("checked")
-			};
-			setSettings.push(item);
-		});
-		const setItems: object = { "settings": setSettings };
-		/* storageへ設定保存 */
-		chrome.storage.sync.set(setItems);
-	}
+    const settings = Array.from(this.body.rows, (row): Setting => ({
+      before: row.querySelector<HTMLInputElement>('[name="before"]')!.value,
+      after: row.querySelector<HTMLInputElement>('[name="after"]')!.value,
+      useRegex: row.querySelector<HTMLInputElement>('[name="useRegex"]')!.checked,
+      auto: row.querySelector<HTMLInputElement>('[name="auto"]')!.checked,
+      enabled: row.querySelector<HTMLInputElement>('[name="enabled"]')!.checked,
+    }));
+    await chrome.storage.sync.set({ settings });
+    return true;
+  }
+
+  /** Appends a named field in its own table cell and returns it for initialization. */
+  private addInput(row: HTMLTableRowElement, name: string, type: string): HTMLInputElement {
+    const input = document.createElement("input");
+    input.name = name;
+    input.type = type;
+    const cell = row.insertCell();
+    cell.className = "column";
+    cell.append(input);
+    return input;
+  }
 }
