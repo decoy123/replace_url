@@ -15,6 +15,8 @@ Replace URL rewrites the current tab's URL using rules you set, then takes you t
 3. Open the web page whose URL you want to replace.
 4. Click the extension icon to go to the new URL, or let the extension redirect you automatically if the page matches an enabled **Auto** rule.
 
+Privacy: Replace URL does not send the URLs it checks or your browsing history to the developer or to analytics services.
+
 ## Install
 
 [Chrome Web Store](https://chromewebstore.google.com/detail/replace-url/oeiokhhfnleodojlgieagmmcfglamnaa)
